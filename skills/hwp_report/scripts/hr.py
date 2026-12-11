@@ -14,7 +14,8 @@
   check    report.hwpx [--spec spec.yaml] [--form 원본양식.hwpx]   게이트(구조 + 작성 규칙 + 잔여물)
   extract  수정본.hwpx -o spec.yaml [--spec 이전spec]              hwpx → spec
   diff     a.hwpx b.hwpx [--style]                                 문단 단위 비교(같으면 종료코드 0)
-  learn    이전판.hwpx 수정본.hwpx [-o 수정포인트.md]              작성자가 고친 곳·유형·반복 치환 표
+  learn    이전판.hwpx 수정본.hwpx [-o 수정포인트.md]              작성자가 고친 곳·유형·반복 치환·편집 잔여물 표
+  figmatch 최종.hwpx 그림폴더... [-o 표.md]                        문서에 실제로 들어간 그림 ↔ 원본 파일(남의 그림·낮은 해상도 표시)
   dump     문서.hwpx -o 폴더 | --find 정규식 | --memos             모든 구역 문단·표 칸·모양 번호·메모 덤프
   render   report.hwpx [outdir]                                    헤드리스 쪽 PNG 미리보기 (node 18+ 필요)
   figs     <그림 모듈 폴더|fig_*.py> [--out 폴더] | --from 고친.pptx   수정 가능한 PPT 그림(그림 1개 = 슬라이드 1장) + PNG·JPG
@@ -50,7 +51,7 @@ SCRIPTS = {
     "config": "config.py", "style": "style_samples.py", "analyze": "analyze_form.py",
     "build": "build_report.py", "check": "check_report.py", "extract": "extract_spec.py",
     "diff": "diff_hwpx.py", "learn": "learn_diff.py", "dump": "dump_hwpx.py",
-    "tail": "tail_check.py", "fill": "page_fill.py", "render": "render.py", "figs": "fig_ppt.py",
+    "tail": "tail_check.py", "fill": "page_fill.py", "render": "render.py", "figs": "fig_ppt.py", "figmatch": "fig_match.py",
 }
 FIG_PKGS = ["matplotlib", "python-pptx"]   # 보고서 그림: matplotlib 그림 + 수정 가능한 PPT 그림
 

@@ -119,6 +119,9 @@ FORM_LINT = [
 ABBREV_GLOSS = r"\b[A-Z][A-Za-z0-9.\-]{1,10}\s?\((?=[^()]*[a-z가-힣])[^()]{3,50}\)"
 
 
+from learn_diff import edit_residue  # noqa: E402  (짝 없는 괄호·남은 가운뎃점·한쪽 하이픈)
+
+
 def active_lint(spec=None):
     from settings import style_info, style_lint
     st, _ = style_info()
@@ -189,6 +192,8 @@ def lint(path, spec=None, form=None, anchors=None):
         for w in forbid:
             if w and w in t:
                 out.append(("ERROR", loc, f"금지어 「{w}」(업체명 등)", t))
+        for msg, _frag in edit_residue(t, opens=False):          # 손으로 고친 뒤 남는 흔적 (writing_rules G)
+            out.append(("WARN", loc, f"편집 잔여물 — {msg} (G)", t))
 
     for i, p in enumerate(P):
         if i < i_body:
